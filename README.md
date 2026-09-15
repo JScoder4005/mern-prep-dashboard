@@ -1,6 +1,6 @@
 # PrepDeck
 
-A fast, aesthetic **interview-prep dashboard** built over a vault of senior MERN interview notes.
+A fast, aesthetic and reaponsive **interview-prep dashboard** built over a vault of senior MERN interview notes.
 Browse, fuzzy-search, and track your revision — with syntax-highlighted code, wiki-style backlinks,
 scroll animations, and a subtle 3D hero.
 
