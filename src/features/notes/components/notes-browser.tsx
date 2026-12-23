@@ -72,7 +72,7 @@ export function NotesBrowser({ notes, docs, sections }: NotesBrowserProps) {
         <Input
           value={query}
           onChange={(e) => setQuery(e.target.value)}
-          placeholder="Search 74 notes…"
+          placeholder={`Search ${notes.length} notes…`}
           className="pl-9"
           autoFocus
         />

@@ -1,5 +1,6 @@
 import GithubSlugger from "github-slugger";
 import rehypePrettyCode from "rehype-pretty-code";
+import rehypeRaw from "rehype-raw";
 import rehypeStringify from "rehype-stringify";
 import remarkGfm from "remark-gfm";
 import remarkParse from "remark-parse";
@@ -15,7 +16,9 @@ function createProcessor() {
   return unified()
     .use(remarkParse)
     .use(remarkGfm)
-    .use(remarkRehype)
+    // Lessons use <details> for hidden answers. Safe to allow: every note is our own content.
+    .use(remarkRehype, { allowDangerousHtml: true })
+    .use(rehypeRaw)
     .use(rehypePrettyCode, {
       theme: { dark: "github-dark", light: "github-light" },
       keepBackground: false,
@@ -57,6 +60,7 @@ export function toPlainText(markdown: string): string {
   return markdown
     .replace(/```[\s\S]*?```/g, " ") // drop fenced code
     .replace(/`[^`]*`/g, " ") // inline code
+    .replace(/<\/?(?:details|summary|p|pre|code|br)\b[^>]*>/g, " ") // lesson HTML tags
     .replace(/!?\[([^\]]*)\]\([^)]*\)/g, "$1") // links/images -> label
     .replace(/\[\[([^\]|]+)(?:\|([^\]]*))?\]\]/g, (_m, t, a) => a || t) // wikilinks
     .replace(/[#>*_~|-]/g, " ") // markdown punctuation

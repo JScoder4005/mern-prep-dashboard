@@ -213,3 +213,7 @@ Decisions: **client BYOK** (key in localStorage, browser→provider direct, no s
   `LogKind` gained `"result"`; `runnable-note.tsx` renders it dimmed + `→` prefix. ReferenceError from
   fragment snippets stays raw red (product decision). 33 tests green; typecheck/lint/build clean.
   Content rewrite of terse note answers = deferred separate project.
+- 2026-12-23 — **DevOps lessons sync**: `scripts/sync-devops.ts` + pure `lib/content/devops.ts` convert the
+  `devops-notes` repo into `content/NN-DevOps-*`; `.github/workflows/sync-devops.yml` runs it nightly and
+  commits to `main`. Notes now render raw HTML (`rehype-raw`, for `<details>`) and mermaid diagrams
+  (`src/hooks/use-mermaid.ts`, loaded on demand). 41 tests green; typecheck/lint/build clean.
