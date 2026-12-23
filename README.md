@@ -49,6 +49,7 @@ pnpm dev           # http://localhost:3000
 | `pnpm build` | Production build (standalone output) |
 | `pnpm start` | Serve the production build |
 | `pnpm sync-notes` | Sync markdown notes into `content/` |
+| `pnpm sync-devops` | Sync DevOps lessons into `content/` (`DEVOPS_DIR` to override) |
 | `pnpm test` | Run the Vitest suite |
 | `pnpm test:watch` | Watch mode |
 | `pnpm lint` / `pnpm typecheck` / `pnpm format` | Quality checks |
@@ -76,6 +77,13 @@ scripts/sync-notes.ts   # vault → content/
 Markdown is processed at **build time**: derive title (first `# `) / section (folder) / slug (filename),
 rewrite `[[wikilinks]]` to internal links, highlight code with Shiki (dual themes), and emit search docs.
 See [`src/lib/content/`](src/lib/content).
+
+### DevOps lessons
+
+Lessons from [devops-notes](https://github.com/JScoder4005/devops-notes) land in `content/NN-DevOps-*`.
+[`sync-devops.yml`](.github/workflows/sync-devops.yml) runs every night: it converts new lessons, tests and
+builds the app, then commits to `main`. Run it any time from the repo's **Actions** tab. Do not edit those
+folders by hand, because the next sync replaces them.
 
 ## Testing
 

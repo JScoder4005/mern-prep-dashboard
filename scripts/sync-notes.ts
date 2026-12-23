@@ -9,6 +9,7 @@
  */
 import { cpSync, existsSync, mkdirSync, readdirSync, rmSync } from "node:fs";
 import { join } from "node:path";
+import { isDevopsSection } from "../src/lib/content/devops";
 
 const VAULT_DIR = process.env.VAULT_DIR ?? "/Users/uday/Documents/mern-interview-vault";
 const CONTENT_DIR = join(process.cwd(), "content");
@@ -28,9 +29,12 @@ function main(): void {
     process.exit(1);
   }
 
-  // Clean then recreate, so deleted notes don't linger.
-  rmSync(CONTENT_DIR, { recursive: true, force: true });
+  // Clean then recreate, so deleted notes don't linger. DevOps lessons come from
+  // another repo (see sync-devops.ts), so keep those.
   mkdirSync(CONTENT_DIR, { recursive: true });
+  for (const entry of readdirSync(CONTENT_DIR)) {
+    if (!isDevopsSection(entry)) rmSync(join(CONTENT_DIR, entry), { recursive: true });
+  }
 
   const sections = readdirSync(VAULT_DIR, { withFileTypes: true })
     .filter((entry) => entry.isDirectory() && isSectionFolder(entry.name))
