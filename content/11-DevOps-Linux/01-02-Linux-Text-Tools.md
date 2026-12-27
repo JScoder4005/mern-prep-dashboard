@@ -229,6 +229,11 @@ Copy these into your notebook.
 - `a | b` sends the output of `a` into `b`.
 - `sort | uniq -c | sort -rn` counts and ranks. Always `sort` before `uniq`.
 - Make patterns specific: search `'" 401 '`, not `'401'`.
+- `awk '{print $1, $7}' file` prints columns. `awk '$9 == 404 {...}'` picks rows by a column value.
+- `sed -n '10,12p' file` shows lines 10 to 12. `sed 's/old/new/' file` changes the output, not the file.
+- `find . -type f -name '*.log'` finds files by name.
+- In a script, `$( ... )` puts a command's result into text, and `wc -l` counts lines.
+- `$1` in the script is the first argument. `$1` inside `awk '...'` is the first column.
 
 ## Done when
 
