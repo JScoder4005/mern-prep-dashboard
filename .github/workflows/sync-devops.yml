@@ -1,0 +1,64 @@
+name: Sync DevOps lessons
+
+# Nightly at 00:07 India time, after the evening's study. Once a day on purpose:
+# every push to main can trigger a hosting deploy, and those are limited.
+on:
+  schedule:
+    - cron: "37 18 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency: sync-devops
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Get the lessons
+        uses: actions/checkout@v4
+        with:
+          repository: JScoder4005/devops-notes
+          path: .devops-notes
+          # Only needed while devops-notes is private (read-only access to its contents).
+          token: ${{ secrets.DEVOPS_NOTES_TOKEN || github.token }}
+          persist-credentials: false
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10.20.0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - run: pnpm install --frozen-lockfile
+
+      - name: Convert the lessons
+        id: convert
+        run: |
+          DEVOPS_DIR=.devops-notes pnpm sync-devops
+          rm -rf .devops-notes
+          git add content
+          if git diff --cached --quiet; then
+            echo "No new lessons."
+          else
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      # Pushes made by a workflow do not start ci.yml, so check here before publishing.
+      - if: steps.convert.outputs.changed == 'true'
+        run: pnpm test && pnpm build
+
+      - name: Publish
+        if: steps.convert.outputs.changed == 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "content: sync DevOps lessons"
+          git pull --rebase origin main
+          git push origin HEAD:main

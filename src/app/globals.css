@@ -158,3 +158,11 @@ code[data-theme] {
 .prose :not(pre) > code::after {
   content: none; /* kill the typography plugin's backtick pseudo-elements */
 }
+
+/* Click-to-open answers in lessons. */
+.prose details {
+  @apply my-3 rounded-lg border border-border px-4 py-2;
+}
+.prose summary {
+  @apply cursor-pointer font-medium;
+}

@@ -1,9 +1,10 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useMemo, useRef } from "react";
 import { extractCode } from "@/features/playground/lib/extract-code";
 import { runJs } from "@/features/playground/lib/run-js";
 import type { LogLine } from "@/features/playground/types";
+import { useMermaid } from "@/hooks/use-mermaid";
 
 // Only pure JS blocks are runnable inline; TS/JSX need transpilation (use /playground).
 const RUNNABLE = new Set(["js", "javascript"]);
@@ -40,6 +41,11 @@ function renderOutput(out: HTMLElement, logs: LogLine[]) {
  */
 export function RunnableNote({ html }: { html: string }) {
   const ref = useRef<HTMLDivElement>(null);
+  useMermaid(ref, html);
+
+  // useMemo: React resets innerHTML when this object's identity changes, so a theme
+  // re-render would wipe the diagrams and Run buttons added below.
+  const markup = useMemo(() => ({ __html: html }), [html]);
 
   useEffect(() => {
     const root = ref.current;
@@ -91,7 +97,7 @@ export function RunnableNote({ html }: { html: string }) {
     <article
       ref={ref}
       className="prose prose-neutral max-w-none dark:prose-invert prose-pre:p-0"
-      dangerouslySetInnerHTML={{ __html: html }}
+      dangerouslySetInnerHTML={markup}
     />
   );
 }
