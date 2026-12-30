@@ -273,13 +273,14 @@ You do not need these if you use WSL. They help when you are on a Windows machin
 
 ## Common errors
 
-| Error | Cause | Fix |
-| --- | --- | --- |
-| `command not found` | Typo, or the program is not installed | Check the spelling, then install it |
-| `No such file or directory` | Wrong folder or wrong name | Run `pwd` and `ls` |
-| `Permission denied` | Missing permission | Run `ls -l`, then `chmod` only what you need |
-| `Is a directory` | The command expected a file | Use `cp -r`, or name a file |
-| `bad interpreter: ^M` | The script has Windows line endings | Save the file with LF endings |
+| Error                       | Cause                                 | Fix                                          |
+| --------------------------- | ------------------------------------- | -------------------------------------------- |
+| `command not found`         | Typo, or the program is not installed | Check the spelling, then install it          |
+| `No such file or directory` | Wrong folder or wrong name            | Run `pwd` and `ls`                           |
+| `Permission denied`         | Missing permission                    | Run `ls -l`, then `chmod` only what you need |
+| `Is a directory`            | The command expected a file           | Use `cp -r`, or name a file                  |
+| `bad interpreter: ^M`       | The script has Windows line endings   | Save the file with LF endings                |
+|                             |                                       |                                              |
 
 ## Interview questions
 
